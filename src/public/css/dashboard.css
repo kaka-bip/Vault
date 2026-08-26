@@ -1,61 +1,207 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    transition: all 0.3s ease;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
-body{
-    min-height: 100vh;
-    background-color: #000;
-    color: #fff;
-    font-family: 'Poppins', sans-serif;
 
-    a{
-        color: inherit;
-        text-decoration: none;
+
+.cards {
+    display: grid;
+    height: 90vh;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    padding: 50px 60px;
+
+    .card {
+        width: 100%;
+        min-height: 200px;
+
+        padding: 24px;
+
+        background: #fff;
+        border: 1px solid #d9d9d9;
+        border-radius: 8px;
+
+        h1 {
+            margin: 0;
+
+            color: #111;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        h2 {
+            margin: 0;
+
+            color: #222;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        span {
+            color: #111;
+        }
     }
 
-    button{
-        font: inherit;
-    }
-}
-
-main{
-    .dashboard{
+    .renda,
+    .saldo,
+    .gasto {
         display: flex;
-        min-height: 100vh;
-        background-color: #000;
+        flex-direction: column;
+        justify-content: space-between;
 
-        .sidebar{
-            position: fixed;
-            top: 0;
-            left: 0;
+        min-height: 180px;
 
-            display: flex;
-            flex-direction: column;
+        span {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+    }
 
-            width: 250px;
-            height: 100vh;
 
-            padding: 28px 18px;
-            background-color: #080808;
-            border-right: 1px solid #222;
+    /* =========================
+       CONTAS A PAGAR
+    ========================= */
 
-            &_logo{
-                padding: 0 14px 40px;
+    .assinatura {
+        min-height: 300px;
 
-                h1{
-                    font-size: 24px;
-                    font-weight: 7000;
-                    letter-spacing: 4px;
+        > div {
+            margin-top: 22px;
+
+            h2 {
+                margin-bottom: 14px;
+            }
+
+            p {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                padding: 10px 0;
+
+                border-bottom: 1px solid #eeeeee;
+
+                span {
+                    font-weight: 500;
                 }
             }
 
-            &_nav{
-                l
+            p:last-child {
+                margin-top: 12px;
+
+                border-bottom: 0;
+
+                color: #111;
+                font-weight: 600;
+
+                span {
+                    font-weight: 600;
+                }
             }
         }
+    }
 
+    .dividas {
+        min-height: 300px;
+
+        > p {
+            margin-top: 8px;
+
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .dividas-card {
+            display: grid;
+            grid-template-columns: 1fr auto;
+
+            margin-top: 25px;
+
+            padding: 16px;
+
+            background: #f7f7f7;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+
+            p {
+                margin: 0;
+
+                color: #222;
+            }
+
+            span {
+                font-size: 13px;
+            }
+
+            > span {
+                grid-column: 1 / -1;
+
+                margin-top: 12px;
+
+                font-size: 20px;
+                font-weight: 600;
+            }
+        }
+    }
+    .porcento {
+        min-height: 300px;
+
+        p {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-top: 20px;
+            padding-bottom: 10px;
+
+            border-bottom: 1px solid #eeeeee;
+
+            span {
+                font-weight: 500;
+            }
+        }
+    }
+    .grafico {
+        min-height: 300px;
+
+        > div {
+            width: 100%;
+            height: 210px;
+
+            margin-top: 22px;
+
+            border-top: 1px solid #eeeeee;
+            border-bottom: 1px solid #eeeeee;
+
+            background-image:
+                linear-gradient(
+                    to bottom,
+                    transparent 24%,
+                    #eeeeee 25%,
+                    transparent 25%,
+                    transparent 49%,
+                    #eeeeee 50%,
+                    transparent 50%,
+                    transparent 74%,
+                    #eeeeee 75%,
+                    transparent 75%
+                );
+        }
+    }
+    .calendario {
+        min-height: 300px;
     }
 }

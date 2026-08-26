@@ -5,3 +5,52 @@
     font-family: "Poppins", sans-serif;
     transition: all 0.5s ease;
 }
+
+.navbar {
+    background-color: #f8f7f7;
+    a{
+        color: #000;
+        text-decoration: none;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    display: flex;
+    align-items: center;   
+    justify-content: space-between;
+    padding: 20px; 
+
+    .navlink{
+        display: flex;
+        list-style: none;
+        gap: 40px;
+    }
+
+    .actions{
+         display: flex;
+         gap: 40px;
+         list-style: none;
+    }
+
+    #active{
+        text-decoration: underline;
+        font-size: 15.5px;
+    }
+
+    button {
+      cursor: pointer;
+      background-color: #131212;
+      box-shadow: 5px 2px 20px 3px rgb(187, 187, 187);
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      margin-right: 10px;
+      a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 13px;
+      }
+    }
+}
