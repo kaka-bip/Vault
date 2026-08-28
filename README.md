@@ -35,3 +35,9 @@ php -d opcache.enable=0 -S 127.0.0.1:8091 -t .
 Abra `http://127.0.0.1:8091/src/views/home.php` no navegador.
 
 O parâmetro `opcache.enable=0` é necessário nesta instalação do PHP para evitar o erro de OPcache/ASLR durante o servidor de desenvolvimento.
+
+## Login externo e recuperação
+
+O checkbox **Lembrar-me** mantém a sessão por 30 dias usando token armazenado com hash no banco. O link de recuperação usa token de uso único com validade de uma hora; em ambiente local o link aparece na própria tela após informar o e-mail.
+
+Para ativar Google e Apple, configure no ambiente do servidor `GOOGLE_CLIENT_ID`, `GOOGLE_REDIRECT_URI`, `APPLE_CLIENT_ID` e `APPLE_REDIRECT_URI`. Os callbacks devem apontar para `src/public/oauth.php`; as credenciais nunca devem ser colocadas no JavaScript ou no repositório.

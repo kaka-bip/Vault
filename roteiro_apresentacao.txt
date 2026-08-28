@@ -1,0 +1,613 @@
+ROTEIRO DE APRESENTACAO - PROJETO VAULT
+
+
+1. INTRODUCAO
+====================
+
+O Vault e um sistema web de controle financeiro pessoal.
+
+A proposta do projeto e permitir que o usuario:
+
+- Crie uma conta;
+- Faca login;
+- Cadastre receitas e despesas;
+- Consulte seu saldo;
+- Acompanhe seu historico financeiro;
+- Edite e exclua lancamentos;
+- Receba orientacoes por meio de um assistente financeiro.
+
+O projeto foi desenvolvido utilizando:
+
+- PHP 8+
+- MySQL
+- HTML
+- CSS
+- JavaScript puro
+- PDO para conexao com o banco de dados
+- Canvas API para criacao dos graficos
+
+
+2. ESTRUTURA DO PROJETO
+====================
+
+A estrutura do projeto possui uma separacao semelhante ao padrao MVC:
+
+Vault/
+|-- config/
+|-- src/
+|   |-- controllers/
+|   |-- models/
+|   |-- public/
+|   |-- routes/
+|   |-- views/
+|-- schema.sql
+|-- README.md
+
+
+2.1 CONFIG
+--------------------
+
+A pasta config possui os arquivos de configuracao do sistema.
+
+O arquivo config/db.php e responsavel por criar a conexao com o banco de dados MySQL utilizando PDO.
+
+Ele tambem configura o sistema para gerar excecoes quando ocorre algum erro na conexao ou em uma consulta.
+
+
+2.2 MODELS
+--------------------
+
+A pasta src/models concentra as operacoes relacionadas ao banco de dados.
+
+O arquivo Usuario.php e responsavel por:
+
+- Criar usuarios;
+- Buscar usuarios;
+- Validar login;
+- Criar transacoes;
+- Atualizar transacoes;
+- Excluir transacoes;
+- Calcular receitas, despesas e saldo;
+- Criar tokens de login persistente;
+- Criar tokens de recuperacao de senha.
+
+O model e a camada que conversa diretamente com o banco de dados.
+
+
+2.3 CONTROLLERS
+--------------------
+
+A pasta src/controllers contem o arquivo UsuarioController.php.
+
+O controller recebe os dados dos formularios, valida essas informacoes e chama os metodos do model.
+
+Ele funciona como uma ponte entre as telas e as regras de acesso aos dados.
+
+
+2.4 VIEWS
+--------------------
+
+A pasta src/views possui as telas apresentadas ao usuario:
+
+- home.php: pagina inicial;
+- login.php: tela de login;
+- cadastro.php: cadastro de usuario;
+- dashboard.php: painel financeiro;
+- lancamentos.php: cadastro de receitas e despesas;
+- historico.php: historico financeiro;
+- organizacao.php: central de atalhos;
+- ajuda.php: ajuda e assistente financeiro;
+- esqueci-senha.php: recuperacao de senha;
+- redefinir-senha.php: criacao de uma nova senha.
+
+As views misturam HTML com PHP para apresentar dados dinamicos, como o nome do usuario, o saldo e as transacoes.
+
+
+2.5 ROUTES
+--------------------
+
+A pasta src/routes concentra o roteamento das requisicoes da aplicacao.
+
+O arquivo src/routes/web.php funciona como o despachador principal das rotas web. Ele:
+
+- Inicia ou recupera a sessao do usuario;
+- Carrega a conexao com o banco, o model e o controller;
+- Identifica requisicoes GET e POST;
+- Encaminha cada acao para o processamento correto;
+- Protege as operacoes que exigem usuario autenticado;
+- Redireciona o usuario para a tela adequada depois de cada operacao.
+
+As acoes tratadas pelo arquivo web.php incluem login, logout, cadastro, recuperacao de senha, redefinicao de senha, criacao, edicao e exclusao de transacoes.
+
+
+2.6 PUBLIC
+--------------------
+
+A pasta src/public contem os arquivos acessiveis pelo navegador:
+
+- index.php: ponto de entrada que carrega o arquivo de rotas;
+- ia.php: endpoint do assistente financeiro;
+- oauth.php: inicio da autenticacao externa;
+- css/: arquivos de estilo;
+- js/: arquivos JavaScript;
+- img/: imagens utilizadas pelo sistema.
+
+
+3. ARQUITETURA DO SISTEMA
+====================
+
+O funcionamento geral do projeto acontece da seguinte forma:
+
+1. O usuario acessa uma tela.
+2. A view apresenta o formulario ou as informacoes.
+3. O formulario envia os dados para o index.php.
+4. O index.php carrega o arquivo src/routes/web.php.
+5. O arquivo web.php identifica o metodo da requisicao e o valor da acao.
+6. O controller valida os dados.
+7. O model executa a operacao no banco de dados.
+8. O sistema retorna uma resposta ou redireciona o usuario.
+
+Mesmo sem utilizar um framework de rotas, o projeto possui uma camada propria para organizar os caminhos e as acoes da aplicacao. Isso evita concentrar todo o processamento diretamente nas views.
+
+
+4. FRONT-END
+====================
+
+O front-end e a parte visual e interativa do sistema.
+
+Ele e formado por HTML, CSS e JavaScript.
+
+
+4.1 HTML E PHP
+--------------------
+
+As telas sao criadas em arquivos PHP que possuem HTML.
+
+O PHP permite:
+
+- Verificar se o usuario esta autenticado;
+- Exibir o nome do usuario;
+- Mostrar receitas e despesas;
+- Exibir mensagens de erro;
+- Montar os dados do dashboard;
+- Renderizar informacoes vindas do banco de dados.
+
+
+4.2 CSS
+--------------------
+
+Os estilos estao organizados na pasta src/public/css.
+
+Principais arquivos:
+
+- style.css: estilos gerais;
+- home.css: estilos da pagina inicial;
+- dashboard.css: estilos do painel financeiro;
+- login-cadastro.css: estilos de login e cadastro;
+- media.css: regras para telas menores;
+- imports.css: importacao de estilos.
+
+O sistema possui responsividade para funcionar em computadores e dispositivos moveis.
+
+
+4.3 JAVASCRIPT
+--------------------
+
+O arquivo src/public/js/app.js adiciona interatividade ao sistema.
+
+Ele e responsavel por:
+
+- Validar campos dos formularios;
+- Exibir mensagens de status;
+- Filtrar transacoes;
+- Abrir o modal de edicao;
+- Enviar perguntas para o assistente financeiro;
+- Criar o grafico financeiro;
+- Alternar entre grafico de barras e grafico de pizza.
+
+
+4.4 GRAFICO FINANCEIRO
+--------------------
+
+O grafico utiliza a Canvas API do navegador.
+
+O JavaScript:
+
+1. Recebe as transacoes do dashboard.
+2. Separa os dados por mes.
+3. Soma receitas e despesas.
+4. Desenha o grafico no elemento canvas.
+5. Permite alternar entre barras e pizza.
+
+O grafico considera os ultimos seis meses.
+
+
+5. BACK-END
+====================
+
+O back-end e a parte responsavel pela logica e pelo processamento dos dados.
+
+O ponto de entrada publico e src/public/index.php, que carrega src/routes/web.php.
+
+O arquivo web.php e a camada responsavel por receber as requisicoes e direcionar cada acao para o controller e o model corretos.
+
+Ele verifica o metodo HTTP e o valor enviado no campo acao para saber qual operacao executar.
+
+Algumas acoes existentes sao:
+
+- cadastrar;
+- login;
+- logout;
+- transacao;
+- editar-transacao;
+- excluir-transacao;
+- solicitar-recuperacao;
+- redefinir-senha.
+
+
+5.1 CADASTRO
+--------------------
+
+O fluxo de cadastro funciona assim:
+
+1. O usuario acessa cadastro.php.
+2. Informa nome, e-mail e senha.
+3. O formulario envia os dados para index.php.
+4. O controller valida os dados.
+5. A senha e transformada em hash usando password_hash.
+6. O usuario e salvo na tabela usuarios.
+7. O sistema realiza o login automaticamente.
+8. O usuario e direcionado para o dashboard.
+
+A senha original nunca e armazenada diretamente no banco.
+
+
+5.2 LOGIN
+--------------------
+
+O fluxo de login acontece da seguinte maneira:
+
+1. O usuario informa e-mail e senha.
+2. O sistema busca o usuario pelo e-mail.
+3. A senha e comparada com o hash usando password_verify.
+4. Se estiver correta, o usuario e salvo na sessao.
+5. O sistema redireciona para o dashboard.
+
+A sessao utilizada pelo projeto e:
+
+$_SESSION['usuario']
+
+
+5.3 LOGOUT
+--------------------
+
+Ao clicar em Sair:
+
+1. A sessao e limpa.
+2. A sessao e destruida.
+3. O cookie de login persistente e removido.
+4. O usuario volta para a tela de login.
+
+
+5.4 RECURSO LEMBRAR-ME
+--------------------
+
+Quando o usuario marca a opcao Lembrar-me:
+
+1. O sistema gera um selector.
+2. Cria um token aleatorio.
+3. Salva o hash do token no banco.
+4. Guarda o token no cookie do navegador.
+5. Define validade de 30 dias.
+
+O token original nao fica armazenado no banco, somente o hash.
+
+
+5.5 RECUPERACAO DE SENHA
+--------------------
+
+O fluxo de recuperacao de senha funciona assim:
+
+1. O usuario informa o e-mail.
+2. O sistema procura o usuario.
+3. Gera um token aleatorio.
+4. Salva somente o hash do token.
+5. Define validade de uma hora.
+6. Envia um link para redefinicao.
+7. O usuario cria uma nova senha.
+8. O token e marcado como utilizado.
+
+Depois de utilizado, o token nao pode ser reutilizado.
+
+
+6. CONTROLE FINANCEIRO
+====================
+
+6.1 CADASTRO DE TRANSACOES
+--------------------
+
+Uma transacao pode ser uma receita ou uma despesa.
+
+Cada lancamento possui:
+
+- Tipo;
+- Descricao;
+- Categoria;
+- Valor;
+- Data.
+
+O controller valida se:
+
+- O tipo e valido;
+- A descricao foi informada;
+- A categoria foi informada;
+- O valor e positivo;
+- A data foi preenchida.
+
+Depois da validacao, o model grava a transacao associada ao usuario logado.
+
+
+6.2 DASHBOARD
+--------------------
+
+O dashboard apresenta:
+
+- Total de receitas;
+- Total de despesas;
+- Saldo atual;
+- Transacoes recentes;
+- Grafico financeiro;
+- Botao para novo lancamento;
+- Opcoes de edicao e exclusao.
+
+O saldo e calculado pela formula:
+
+Saldo = Total de receitas - Total de despesas
+
+
+6.3 HISTORICO
+--------------------
+
+A tela de historico permite:
+
+- Visualizar lancamentos;
+- Pesquisar por texto;
+- Filtrar por tipo;
+- Excluir transacoes.
+
+A pesquisa e o filtro sao feitos no navegador usando JavaScript.
+
+
+7. BANCO DE DADOS
+====================
+
+O banco e criado pelo arquivo schema.sql.
+
+O nome do banco e vault_db.
+
+
+7.1 TABELA USUARIOS
+--------------------
+
+Armazena os dados dos usuarios:
+
+- id: identificador unico;
+- nome: nome do usuario;
+- email: e-mail unico;
+- senha_hash: senha protegida;
+- created_at: data de criacao.
+
+O e-mail possui uma restricao UNIQUE para evitar cadastros duplicados.
+
+
+7.2 TABELA TRANSACOES
+--------------------
+
+Armazena as movimentacoes financeiras:
+
+- id: identificador da transacao;
+- usuario_id: usuario dono da transacao;
+- tipo: receita ou despesa;
+- descricao: descricao do lancamento;
+- categoria: categoria financeira;
+- valor: valor da transacao;
+- data_movimentacao: data do lancamento;
+- created_at: data de criacao.
+
+Cada transacao possui relacao com um usuario por meio do campo usuario_id.
+
+
+7.3 TABELA TOKENS_ACESSO
+--------------------
+
+E utilizada pelo recurso Lembrar-me.
+
+Armazena:
+
+- Usuario relacionado;
+- Selector;
+- Hash do token;
+- Data de expiracao.
+
+
+7.4 TABELA TOKENS_RECUPERACAO
+--------------------
+
+E utilizada para redefinicao de senha.
+
+Armazena:
+
+- Usuario relacionado;
+- Hash do token;
+- Data de expiracao;
+- Data de utilizacao do token.
+
+
+7.5 RELACIONAMENTOS
+--------------------
+
+As tabelas possuem chaves estrangeiras.
+
+As transacoes pertencem aos usuarios.
+
+O banco utiliza ON DELETE CASCADE. Isso significa que, se um usuario for removido, seus tokens e transacoes relacionadas tambem poderao ser removidos.
+
+
+8. SEGURANCA
+====================
+
+O projeto possui algumas praticas importantes de seguranca:
+
+- Senhas protegidas com password_hash;
+- Validacao usando password_verify;
+- Consultas com prepared statements;
+- Tokens armazenados com hash;
+- Uso de sessoes;
+- Escape de dados HTML com htmlspecialchars;
+- Separacao das transacoes por usuario_id;
+- Chaves estrangeiras no banco;
+- Expiracao dos tokens;
+- Tokens de recuperacao de uso unico.
+
+
+8.1 MELHORIAS DE SEGURANCA
+--------------------
+
+Para utilizar o projeto em producao, algumas melhorias seriam necessarias:
+
+- Remover a senha do banco do arquivo de configuracao;
+- Utilizar variaveis de ambiente;
+- Adicionar protecao CSRF;
+- Usar session_regenerate_id() depois do login;
+- Configurar cookies com Secure e SameSite;
+- Evitar exclusao usando requisicoes GET;
+- Adicionar limite de tentativas de login;
+- Melhorar a politica de senhas;
+- Usar um servico confiavel para envio de e-mails;
+- Ocultar mensagens internas de erro;
+- Implementar completamente o OAuth.
+
+
+9. ASSISTENTE FINANCEIRO
+====================
+
+O assistente fica na tela de ajuda.
+
+O JavaScript envia a pergunta usando fetch para o arquivo ia.php.
+
+O endpoint:
+
+1. Verifica se o usuario esta logado.
+2. Recebe a pergunta.
+3. Consulta os dados financeiros do usuario.
+4. Analisa palavras-chave.
+5. Retorna uma resposta em formato JSON.
+
+Atualmente, o assistente funciona com regras e palavras-chave.
+
+Ele consegue identificar termos relacionados a:
+
+- Saldo;
+- Receita;
+- Despesa;
+- Organizacao financeira.
+
+Uma melhoria futura seria integrar uma API de inteligencia artificial, mantendo a chave protegida no servidor.
+
+
+10. OAUTH
+====================
+
+O arquivo oauth.php possui o inicio da integracao com Google e Apple.
+
+Ele:
+
+- Recebe o provedor escolhido;
+- Le as configuracoes do ambiente;
+- Gera um estado de autenticacao;
+- Redireciona o usuario para o provedor externo.
+
+O fluxo ainda nao esta completo.
+
+Ainda seria necessario:
+
+- Receber o codigo de retorno;
+- Validar o state;
+- Trocar o codigo por um token;
+- Buscar os dados do usuario;
+- Criar ou localizar o usuario no banco;
+- Iniciar a sessao OAuth.
+
+
+11. DEMONSTRACAO PRATICA
+====================
+
+Durante a apresentacao, seguir esta ordem:
+
+1. Abrir a pagina inicial.
+2. Mostrar a organizacao visual da interface.
+3. Criar um novo usuario.
+4. Fazer login.
+5. Mostrar o dashboard.
+6. Criar uma receita.
+7. Criar uma despesa.
+8. Mostrar a alteracao do saldo.
+9. Abrir o historico.
+10. Pesquisar e filtrar lancamentos.
+11. Editar ou excluir um lancamento.
+12. Abrir a central de ajuda.
+13. Fazer uma pergunta ao assistente.
+14. Mostrar o banco de dados e as tabelas.
+15. Explicar os pontos de seguranca.
+
+
+12. CONCLUSAO
+====================
+
+Concluindo, o Vault e uma aplicacao web de controle financeiro pessoal desenvolvida com PHP, MySQL, HTML, CSS e JavaScript.
+
+O sistema possui cadastro, login, recuperacao de senha, controle de receitas e despesas, dashboard, historico, graficos e um assistente financeiro.
+
+A aplicacao utiliza uma separacao entre views, controllers e models, alem de relacionamentos no banco de dados e mecanismos basicos de seguranca.
+
+Como proximos passos, seria possivel:
+
+- Implementar completamente o OAuth;
+- Integrar uma inteligencia artificial externa;
+- Adicionar categorias personalizadas;
+- Criar planos de assinatura;
+- Adicionar paginacao no historico;
+- Reforcar a seguranca para uso em producao.
+
+
+13. POSSIVEIS PERGUNTAS DA BANCA
+====================
+
+Pergunta: Por que usar PDO?
+
+Resposta: O PDO permite conectar o PHP ao banco de dados e utilizar prepared statements, reduzindo o risco de SQL Injection.
+
+
+Pergunta: A senha fica salva diretamente no banco?
+
+Resposta: Nao. A senha original nao e armazenada. O sistema salva somente o hash criado pelo password_hash.
+
+
+Pergunta: O que acontece se o usuario for excluido?
+
+Resposta: Por causa do ON DELETE CASCADE, suas transacoes e tokens relacionados tambem podem ser removidos.
+
+
+Pergunta: O assistente usa uma API de inteligencia artificial?
+
+Resposta: Atualmente nao. Ele funciona localmente por meio de regras e palavras-chave utilizando os dados financeiros do usuario.
+
+
+Pergunta: O projeto utiliza algum framework?
+
+Resposta: Nao. O projeto utiliza PHP puro, com uma organizacao inspirada no padrao MVC.
+
+
+Pergunta: Qual e a principal melhoria futura?
+
+Resposta: Reforcar a seguranca, principalmente usando variaveis de ambiente, protecao CSRF, cookies seguros e controle de tentativas de login.

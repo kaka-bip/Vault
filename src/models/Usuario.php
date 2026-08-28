@@ -111,5 +111,44 @@ class Usuario
             ':usuario_id' => $usuarioId,
         ]);
     }
+
+    public function criarTokenAcesso($usuarioId, $selector, $tokenHash, $expiraEm)
+    {
+        $this->conn->prepare('DELETE FROM tokens_acesso WHERE usuario_id = :usuario_id OR expira_em < NOW()')
+            ->execute([':usuario_id' => $usuarioId]);
+        $stmt = $this->conn->prepare('INSERT INTO tokens_acesso (usuario_id, selector, token_hash, expira_em) VALUES (:usuario_id, :selector, :token_hash, :expira_em)');
+        return $stmt->execute([':usuario_id' => $usuarioId, ':selector' => $selector, ':token_hash' => $tokenHash, ':expira_em' => $expiraEm]);
+    }
+
+    public function buscarPorTokenAcesso($selector, $tokenHash)
+    {
+        $stmt = $this->conn->prepare('SELECT u.* FROM tokens_acesso t INNER JOIN usuarios u ON u.id = t.usuario_id WHERE t.selector = :selector AND t.token_hash = :token_hash AND t.expira_em > NOW()');
+        $stmt->execute([':selector' => $selector, ':token_hash' => $tokenHash]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function criarTokenRecuperacao($usuarioId, $tokenHash, $expiraEm)
+    {
+        $this->conn->prepare('DELETE FROM tokens_recuperacao WHERE usuario_id = :usuario_id OR expira_em < NOW()')
+            ->execute([':usuario_id' => $usuarioId]);
+        $stmt = $this->conn->prepare('INSERT INTO tokens_recuperacao (usuario_id, token_hash, expira_em) VALUES (:usuario_id, :token_hash, :expira_em)');
+        return $stmt->execute([':usuario_id' => $usuarioId, ':token_hash' => $tokenHash, ':expira_em' => $expiraEm]);
+    }
+
+    public function redefinirSenha($tokenHash, $senhaHash)
+    {
+        $this->conn->beginTransaction();
+        $stmt = $this->conn->prepare('SELECT usuario_id FROM tokens_recuperacao WHERE token_hash = :token_hash AND expira_em > NOW() AND usado_em IS NULL');
+        $stmt->execute([':token_hash' => $tokenHash]);
+        $token = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$token) {
+            $this->conn->rollBack();
+            return false;
+        }
+        $this->conn->prepare('UPDATE usuarios SET senha_hash = :senha_hash WHERE id = :id')->execute([':senha_hash' => $senhaHash, ':id' => $token['usuario_id']]);
+        $this->conn->prepare('UPDATE tokens_recuperacao SET usado_em = NOW() WHERE token_hash = :token_hash')->execute([':token_hash' => $tokenHash]);
+        $this->conn->commit();
+        return true;
+    }
 }
 

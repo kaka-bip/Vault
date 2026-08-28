@@ -1,3 +1,32 @@
+.form-success {
+  color: #0c7c59;
+  font-size: 13px;
+  font-weight: 600;
+}
+.oauth-button {
+  width: calc(50% - 10px);
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #131212;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.oauth-button:hover {
+  background-color: #302e2e;
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+.local-reset-link {
+  margin-top: 12px;
+  font-size: 12px;
+}
 body {
   background-color: #e7e7e7;
   display: flex;

@@ -1,4 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const showStatus = (type, message) => {
+    let status = document.querySelector("[data-action-status]");
+    if (!status) {
+      status = document.createElement("div");
+      status.dataset.actionStatus = "";
+      document.body.appendChild(status);
+    }
+    status.className = `action-status ${type}`;
+    status.innerHTML = `<span class="status-icon">${type === "success" ? "✓" : type === "error" ? "×" : "…"}</span><span>${message}</span>`;
+    requestAnimationFrame(() => status.classList.add("visible"));
+    if (type !== "checking") {
+      window.setTimeout(() => status.classList.remove("visible"), 2800);
+    }
+  };
+
+  const query = new URLSearchParams(window.location.search);
+  if (query.has("erro")) {
+    showStatus("error", "Não foi possível concluir. Confira os dados.");
+  }
+
   document.querySelectorAll("[data-auth-form]").forEach((form) => {
     form.addEventListener("submit", (event) => {
       const password = form.querySelector('[name="senha"]');
@@ -8,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         name.setCustomValidity("Informe seu nome.");
         name.reportValidity();
+        showStatus("error", "Informe seu nome.");
         return;
       }
 
@@ -15,29 +36,35 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         password.setCustomValidity("A senha deve ter pelo menos 6 caracteres.");
         password.reportValidity();
+        showStatus("error", "A senha precisa ter pelo menos 6 caracteres.");
         return;
       }
 
       if (password) {
         password.setCustomValidity("");
       }
+      showStatus("checking", "Verificando informações...");
     });
   });
 
   document.querySelectorAll(".logout_link").forEach((link) => {
     link.addEventListener("click", (event) => {
-      if (!window.confirm("Deseja sair da sua conta?")) {
-        event.preventDefault();
-      }
+      showStatus("checking", "Encerrando sessão...");
     });
   });
 
   document.querySelectorAll("[data-delete]").forEach((link) => {
     link.addEventListener("click", (event) => {
-      if (!window.confirm("Excluir este lançamento?")) {
-        event.preventDefault();
-      }
+      showStatus("checking", "Removendo lançamento...");
     });
+  });
+
+  document.querySelectorAll("form:not([data-ai-form])").forEach((form) => {
+    if (!form.matches("[data-auth-form]")) {
+      form.addEventListener("submit", () =>
+        showStatus("checking", "Salvando informações..."),
+      );
+    }
   });
 
   const dialog = document.querySelector("[data-edit-dialog]");

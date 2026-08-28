@@ -41,7 +41,7 @@
             <p class="esqueci"><a href="esqueci-senha.php">Esqueci minha senha</a></p>
         </div>
       </form>
-      <img src="../img/Login-view.png" alt="" />
+      <img src="../public/img/Login-view.png" alt="" />
     </div>
     <script src="../public/js/app.js" defer></script>
   </body>

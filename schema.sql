@@ -22,3 +22,25 @@ CREATE TABLE IF NOT EXISTS transacoes (
     INDEX idx_transacoes_usuario_data (usuario_id, data_movimentacao)
 );
 
+CREATE TABLE IF NOT EXISTS tokens_acesso (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    selector CHAR(18) NOT NULL UNIQUE,
+    token_hash CHAR(64) NOT NULL,
+    expira_em DATETIME NOT NULL,
+    CONSTRAINT fk_tokens_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE,
+    INDEX idx_tokens_expiracao (expira_em)
+);
+
+CREATE TABLE IF NOT EXISTS tokens_recuperacao (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NOT NULL,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    expira_em DATETIME NOT NULL,
+    usado_em DATETIME NULL,
+    CONSTRAINT fk_recuperacao_usuario FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id) ON DELETE CASCADE,
+    INDEX idx_recuperacao_expiracao (expira_em)
+);
+

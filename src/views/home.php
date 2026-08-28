@@ -57,16 +57,16 @@
                     <h1>seu dinheiro mais seguro</h1>
                 </div>
                     <p>Controle seu dinheiro com ferramentas projetadas para ajudá-lo aproveite mais, invista com sabedoria e planeje com menos esforço.</p>
-                        <button type="button">
-                            <a href="#">Começar Agora</a>
+                        <button type="button" class="home-action primary-home-action">
+                            <a href="../views/cadastro.php">Começar Agora</a>
                         </button>
-                        <button type="button">
-                            <a href="#sobre">Saiba Mais</a>
+                        <button type="button" class="home-action secondary-home-action">
+                            <a href="https://www.instagram.com/santtos.kns/" target="_blank" rel="noopener noreferrer">Saiba Mais</a>
                         </button>
             </div>
 
             <div class="png">
-                <img src="../img/Cartão-black.png" alt="">
+                <img src="../public/img/Cartão-black.png" alt="">
             </div>
         </div>
 
@@ -201,11 +201,11 @@
             <div class="app_stores">
 
                 <a href="#">
-                    <img src="../img/playstore.png" alt="Disponível no Google Play">
+                    <img src="../public/img/playstore.png" alt="Disponível no Google Play">
                 </a>
 
                 <a href="#">
-                    <img src="../img/apple.png" alt="Disponível na App Store">
+                    <img src="../public/img/apple.png" alt="Disponível na App Store">
                 </a>
 
             </div>
@@ -214,7 +214,7 @@
 
         <div class="app_image">
             <img 
-                src="../img/e20daef030c485ecb7f4eacf5e6f1cb3-removebg-preview.png"
+                src="../public/img/e20daef030c485ecb7f4eacf5e6f1cb3-removebg-preview.png"
                 alt="Aplicativo Vault">
         </div>
 
@@ -296,5 +296,7 @@
     </div>
 
 </section>
+
+<script src="../public/js/app.js"></script>
 </body>
 </html>
