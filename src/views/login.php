@@ -22,13 +22,17 @@
 
     <div class="container">
 
-        <form action="../public/index.php" method="POST">
+        <?php $erro = $_GET['erro'] ?? ''; ?>
+        <form action="../public/index.php" method="POST" data-auth-form>
 
             <h2>Login</h2>
 
             <p style="font-size: 14px;">
                 Bem-vindo de volta! Por favor, faça login na sua conta.
             </p>
+            <?php if ($erro === 'login'): ?>
+                <p class="form-error">E-mail ou senha incorretos.</p>
+            <?php endif; ?>
 
             <div class="input">
 
@@ -122,6 +126,8 @@
         <img src="../img/Login-view.png" alt="Ilustração da página de login">
 
     </div>
+
+    <script src="../public/js/app.js" defer></script>
 
 </body>
 

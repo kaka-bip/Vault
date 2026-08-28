@@ -9,18 +9,22 @@
   </head>
   <body>
     <div class="container">
-      <form action="../public/index.php" method="POST">
+      <?php $erro = $_GET['erro'] ?? ''; ?>
+      <form action="../public/index.php" method="POST" data-auth-form>
         <h2>Cadastro</h2>
         <p style="font-size: 14px;">Bem-vindo! Por favor, crie uma nova conta.</p>
+        <?php if ($erro === 'cadastro'): ?>
+          <p class="form-error">Não foi possível cadastrar. Verifique os dados ou use outro e-mail.</p>
+        <?php endif; ?>
         <div class="input">
             <label for="">Seu nome</label>
-            <input type="text" placeholder="Nome" name="nome"/>
+            <input type="text" placeholder="Nome" name="nome" required maxlength="100"/>
 
           <label for="">Seu email</label>
-          <input type="email" placeholder="Email@gmail.com" name="email"/>
+          <input type="email" placeholder="Email@gmail.com" name="email" required maxlength="250"/>
 
           <label for="">Sua senha</label>
-          <input type="password" placeholder="1234567" name="senha"/>
+          <input type="password" placeholder="Mínimo de 6 caracteres" name="senha" required minlength="6"/>
 
           <div class="lembre">
             <input type="checkbox" name="" id="" style="cursor: pointer;"/>
@@ -39,5 +43,6 @@
       </form>
       <img src="../img/Login-view.png" alt="" />
     </div>
+    <script src="../public/js/app.js" defer></script>
   </body>
 </html>
