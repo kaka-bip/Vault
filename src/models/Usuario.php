@@ -1,27 +1,38 @@
 <?php
 
-require_once '/config/db.php';
-$usuario = new Usuario($conn);
-
-class Usuario{
+class Usuario
+{
     private $conn;
-
-    public function __construct($conn){
+    public function __construct($conn)
+    {
         $this->conn = $conn;
     }
 
-    public function cadastrarUsuario($nome, $email, $senha_hash){
-        $sql = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("sss", $nome, $email, $senha_hash);
-        if($stmt->execute()){
-            return true;
-        }else{
-            return false;
-        }
+    public function cadastrarUsuario($nome, $email, $senha)
+    {
+        $senha_hash = password_hash($senha, PASSWORD_DEFAULT);
 
-        if(!$stmt->execute()){
-            return false;
-        };
+            $sql = "INSERT INTO usuarios (nome, email, senha_hash)  VALUES (:nome, :email, :senha_hash)";
+
+            $stmt = $this->conn->prepare($sql);
+
+            $stmt->bindParam(':nome', $nome);
+            $stmt->bindParam(':email', $email);
+            $stmt->bindParam(':senha_hash', $senha_hash);
+
+            return $stmt->execute();
+    }
+    public function buscarPorEmail($email)
+    {
+        $sql = "SELECT * FROM usuarios WHERE email = :email";
+
+        $stmt = $this->conn->prepare($sql);
+
+        $stmt->bindParam(':email', $email);
+
+        $stmt->execute();
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 }
+

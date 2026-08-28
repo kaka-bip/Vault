@@ -9,23 +9,28 @@
   </head>
   <body>
     <div class="container">
-      <form action="" method="">
+      <form action="../public/index.php" method="POST">
         <h2>Cadastro</h2>
         <p style="font-size: 14px;">Bem-vindo! Por favor, crie uma nova conta.</p>
         <div class="input">
             <label for="">Seu nome</label>
-            <input type="text" placeholder="Nome"/>
+            <input type="text" placeholder="Nome" name="nome"/>
+
           <label for="">Seu email</label>
-          <input type="email" placeholder="Email@gmail.com"/>
+          <input type="email" placeholder="Email@gmail.com" name="email"/>
+
           <label for="">Sua senha</label>
-          <input type="password" placeholder="1234567"/>
+          <input type="password" placeholder="1234567" name="senha"/>
+
           <div class="lembre">
             <input type="checkbox" name="" id="" style="cursor: pointer;"/>
             <span>Lembrar-me</span>
         </div>
         </div>
 
-        <button type="submit" >Cadastrar</button>
+        <button type="submit" name="acao" value="cadastrar">
+          Cadastrar
+        </button>
 
         <div class="link">
             <p class="cadastro"><a href="login.php">Login</a></p>

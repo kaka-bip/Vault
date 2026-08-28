@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../public/css/style.css">
     <link rel="stylesheet" href="../public/css/home.css">
+    <link rel="stylesheet" href="../public/css/media.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <title>Vault</title>
 </head>
@@ -51,9 +52,9 @@
         <div class="home">
             <div class="text">
                 <div class="h1">
-                    <h1>Seu parceiro em Financeiro </h1>
-                    <h1>mais inteligente Decisões Controle</h1>
-                    <h1>seu dinheiro com ferramentas</h1>
+                    <h1>Seu parceiro Financeiro </h1>
+                    <h1>inteligente, Decisões e Controle</h1>
+                    <h1>seu dinheiro mais seguro</h1>
                 </div>
                     <p>Controle seu dinheiro com ferramentas projetadas para ajudá-lo aproveite mais, invista com sabedoria e planeje com menos esforço.</p>
                         <button type="button">
@@ -64,9 +65,6 @@
                         </button>
             </div>
 
-
-
-
             <div class="png">
                 <img src="../img/Cartão-black.png" alt="">
             </div>
@@ -74,90 +72,229 @@
 
     </section>
 
-            <div class="stats">
+<section class="stats">
 
-            <div class="stat">
-            <strong>100+</strong>
-            <p>Seguro</p>
-            </div>
+    <div class="stat">
+        <strong>100%</strong>
 
-            <div class="stat">
-            <strong>10+</strong>
-            <p>Anos de experiência</p>
-            </div>
-
-            <div class="stat">
-            <strong>200K</strong>
-            <p>Usuários</p>
-            </div>
-
-            <div class="stat">
-            <strong>+Controle</strong>
-            <p>Controle financeiro</p>
-            </div>
-            
+        <div>
+            <span>Segurança</span>
+            <p>Para suas informações</p>
         </div>
+    </div>
+
+    <div class="stat">
+        <strong>10+</strong>
+
+        <div>
+            <span>Anos</span>
+            <p>De experiência</p>
+        </div>
+    </div>
+
+    <div class="stat">
+        <strong>200K+</strong>
+
+        <div>
+            <span>Usuários</span>
+            <p>Em nossa plataforma</p>
+        </div>
+    </div>
+
+    <div class="stat">
+        <strong>+</strong>
+
+        <div>
+            <span>Controle</span>
+            <p>Sobre seu dinheiro</p>
+        </div>
+    </div>
+
+</section>
 
     <section class="about">
-        <div class="why">
-            <h1>Por que</h1> <h1>Escolher</h1> <h1>Vault</h1>
-            <div class="whys">
-                <div>
-                    <div>
-                        <i class="fa-solid fa-route"></i>
-                    </div>
-                    <strong>Tudo em um só lugar</strong>
-                    <p>Renda, gastos, contas e dívidas organizados em um único sistema.</p>
+
+    <div class="why">
+
+        <div class="why_title">
+            <h1>Por que</h1>
+            <h1>Escolher</h1>
+            <h1>Vault?</h1>
+        </div>
+
+        <div class="whys">
+
+            <div class="why_card">
+                <div class="why_icon">
+                    <i class="fa-solid fa-route"></i>
                 </div>
 
-                <div>
-                    <div>        
-                        <i class="fa-solid fa-calendar-days"></i>
-                    </div>
-                    <strong>Saiba o que ainda precisa pagar</strong>
-                    <p>Acompanhe suas contas pendentes e tenha uma visão clara dos seus compromissos.</p>
+                <strong>Tudo em um só lugar</strong>
+
+                <p>
+                    Renda, gastos, contas e dívidas organizados
+                    em um único sistema.
+                </p>
+            </div>
+
+
+            <div class="why_card">
+                <div class="why_icon">
+                    <i class="fa-solid fa-calendar-days"></i>
                 </div>
 
-                <div>
-                    <div>
-                        <i class="fa-solid fa-chart-pie"></i>
-                    </div>
-                    <strong>Entenda seus gastos</strong>
-                    <p>Veja para onde seu dinheiro está indo e acompanhe seus gastos por categoria.</p>
+                <strong>Saiba o que ainda precisa pagar</strong>
+
+                <p>
+                    Acompanhe suas contas pendentes e tenha uma
+                    visão clara dos seus compromissos.
+                </p>
+            </div>
+
+
+            <div class="why_card">
+                <div class="why_icon">
+                    <i class="fa-solid fa-chart-pie"></i>
                 </div>
 
-                <div>
-                    <div>
-                        <i class="fa-solid fa-shield"></i>
-                    </div>
-                    <strong>Tenha mais controle</strong>
-                    <p>Visualize seu saldo e organize melhor suas decisões financeiras.</p>
+                <strong>Entenda seus gastos</strong>
+
+                <p>
+                    Veja para onde seu dinheiro está indo e
+                    acompanhe seus gastos por categoria.
+                </p>
+            </div>
+
+
+            <div class="why_card">
+                <div class="why_icon">
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
+
+                <strong>Tenha mais controle</strong>
+
+                <p>
+                    Visualize seu saldo e organize melhor
+                    suas decisões financeiras.
+                </p>
+            </div>
+
+        </div>
+
+    </div>  
+        
+<section class="app">
+
+    <div class="app_content">
+
+        <div class="app_text">
+            <h1>
+                Seu parceiro financeiro,
+                <span>sempre com você.</span>
+            </h1>
+
+            <p>
+                Tenha suas finanças na palma da sua mão. Acompanhe
+                seus gastos, contas e organização financeira onde estiver.
+            </p>
+
+            <div class="app_stores">
+
+                <a href="#">
+                    <img src="../img/playstore.png" alt="Disponível no Google Play">
+                </a>
+
+                <a href="#">
+                    <img src="../img/apple.png" alt="Disponível na App Store">
+                </a>
+
             </div>
         </div>
-        
-        <div>
-                <h1>Aplicativo Vault Bank</h1> 
-                <h1>para o seu Fácil</h1>
-                <p>
-                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Neque nostrum obcaecati possimus. Esse iure, nihil quia odit beatae facere qui placeat, aliquam dolorum corporis, porro dolor fugiat? Distinctio, excepturi temporibus.
-                </p>
 
-                <div class="icons">
-                    <a href="">
-                        <img src="../img/playstore.png" alt="">
-                    </a>
-                    <a href="">
-                        <img src="../img/apple.png" alt="">
-                    </a>
-                </div>
 
-                <div>
-                    <img src="../img/e20daef030c485ecb7f4eacf5e6f1cb3-removebg-preview.png" alt="">
-                </div>
+        <div class="app_image">
+            <img 
+                src="../img/e20daef030c485ecb7f4eacf5e6f1cb3-removebg-preview.png"
+                alt="Aplicativo Vault">
+        </div>
+
+    </div>
+
+</section>
+    </section>
+
+    <section class="pricing">
+
+    <div class="pricing_header">
+
+        <span>PLANOS</span>
+
+        <h1>Escolha o plano ideal para você</h1>
+
+        <p>
+            Tenha mais controle sobre suas finanças
+            com o plano que combina com você.
+        </p>
+
+    </div>
+
+
+    <div class="pricing_cards">
+
+        <!-- GRÁTIS -->
+        <article class="plan">
+
+            <h2>Grátis</h2>
+
+            <div class="price">
+                <strong>R$ 0</strong>
+                <span>/mês</span>
             </div>
 
-        <div></div>
-    </section>
+            <p>Para começar a organizar suas finanças.</p>
+
+            <button>Começar grátis</button>
+
+        </article>
+
+
+        <!-- PREMIUM -->
+        <article class="plan featured">
+
+            <span class="popular">MAIS POPULAR</span>
+
+            <h2>Premium</h2>
+
+            <div class="price">
+                <strong>R$ 14,90</strong>
+                <span>/mês</span>
+            </div>
+
+            <p>Mais recursos para controlar seu dinheiro.</p>
+
+            <button>Escolher Premium</button>
+
+        </article>
+
+
+        <!-- PRO -->
+        <article class="plan">
+
+            <h2>Pro</h2>
+
+            <div class="price">
+                <strong>R$ 29,90</strong>
+                <span>/mês</span>
+            </div>
+
+            <p>Controle financeiro completo e avançado.</p>
+
+            <button>Escolher Pro</button>
+
+        </article>
+
+    </div>
+
+</section>
 </body>
 </html>

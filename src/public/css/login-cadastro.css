@@ -24,11 +24,11 @@ body {
     padding: 10px;
     margin: 5px;
 
-    background-color: #7600d6;
+    background-color: #131212;
     color: #fff;
 
     &:hover {
-      background-color: #8e0df8c9;
+      background-color: #302e2e;
       cursor: pointer;
     }
   }
@@ -101,7 +101,7 @@ body {
       margin-top: 10px;
       a {
         text-decoration: none;
-        color: #7600d6;
+        color: #131212;
         font-weight: 600;
       }
     }

@@ -1,0 +1,66 @@
+@media (max-width: 900px) {
+
+    .home {
+        flex-direction: column;
+        padding: 50px 30px;
+
+        .text {
+            text-align: center;
+        }
+
+        .home_actions {
+            justify-content: center;
+        }
+    }
+
+
+    .stats {
+        flex-wrap: wrap;
+        gap: 30px;
+        padding: 30px;
+    }
+
+
+    .about {
+        padding: 70px 30px;
+
+        .why {
+            grid-template-columns: 1fr;
+            gap: 50px;
+
+            .why_title {
+                text-align: center;
+            }
+        }
+    }
+
+
+    .app {
+        padding: 70px 30px;
+
+        .app_content {
+            flex-direction: column;
+        }
+
+        .app_text {
+            text-align: center;
+        }
+
+        .app_stores {
+            justify-content: center;
+        }
+    }
+
+
+    .pricing {
+        padding: 70px 30px;
+
+        .pricing_cards {
+            grid-template-columns: 1fr;
+
+            .featured {
+                transform: none;
+            }
+        }
+    }
+}

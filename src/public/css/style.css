@@ -7,6 +7,14 @@
 }
 
 .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10000;
+    background-color: #ebe6e62a;
+    height: 60px    ;
+
     background-color: #f8f7f7;
     a{
         color: #000;

@@ -1,19 +1,25 @@
 <?php
-$host = "localhost";
-$db   = "vault_db";
-$user = "root";
-$pass = "umasenha8813 ";
 
-// Conexão banco de dados;
-    try{
-        $conn = new mysqli($host, $user, $pass, $db);
+$host = 'localhost';
+$dbname = 'vault_db';
+$user = 'root';
+$pass = 'umasenha8813';
 
-        if($conn->connect_error){
-            die("Falha ao conectar ao banco de dados:" . $conn->connect_error);
-        }
+try {
 
-        echo "Conexão bem-sucedida ao banco de dados";
+    $conn = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $user,
+        $pass
+    );
 
-} catch(Exception $e){
-    echo "Erro:" . $e->getMessage();
+    $conn->setAttribute(
+        PDO::ATTR_ERRMODE,
+        PDO::ERRMODE_EXCEPTION
+    );
+
+} catch (PDOException $e) {
+
+    die("Erro na conexão: " . $e->getMessage());
+
 }
